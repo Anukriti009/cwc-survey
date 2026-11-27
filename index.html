@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Talking About Talking · IIIT-H</title>
+<meta name="description" content="A 5-minute anonymous survey about counselling at IIIT Hyderabad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3ED;--card:#FFFFFF;--ink:#1E2A2C;--muted:#5F6B6D;--line:#E2DDD3;--accent:#2F6B62;--accent-soft:#E4EFEB;--accent-ink:#1F4D46;--warn:#A4462F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;background:var(--bg);z-index:5;padding:14px 20px 10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;max-width:600px;margin:0 auto;font-size:13px;color:var(--muted)}
+.brand{font-weight:600;color:var(--ink)}
+.bar{max-width:600px;margin:10px auto 0;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--accent);width:0;transition:width .35s ease}
+main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:22px 20px 130px}
+.sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 8px}
+h1{font-size:36px}h2{font-size:24px}
+.lead{font-size:17px;line-height:1.55;color:var(--muted);margin:10px 0 0}
+.hint{color:var(--muted);font-size:14px;margin:0 0 20px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font:inherit;font-size:15px;line-height:1.35;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:#C9C2B4}
+.opt .mark{flex:none;width:20px;height:20px;border:1.5px solid #B9B2A4;border-radius:50%;display:grid;place-items:center}
+.opt.multi .mark{border-radius:6px}
+.opt[aria-checked=true]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-checked=true] .mark{background:var(--accent);border-color:var(--accent)}
+.opt[aria-checked=true] .mark::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt.multi[aria-checked=true] .mark::after{width:10px;height:5px;border-radius:0;background:none;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.grid-item{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.grid-item.done{border-color:#BFD6CF}
+.grid-item p{margin:0 0 10px;font-size:15px;line-height:1.4}
+.scale{display:grid;gap:6px}
+.scale button{font:inherit;font-size:11.5px;padding:9px 2px;border:1.5px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;color:var(--ink);line-height:1.2;min-height:40px}
+.scale button[aria-checked=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
+textarea{width:100%;min-height:130px;padding:14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;resize:vertical;background:#fff;color:var(--ink)}
+textarea:focus,.opt:focus-visible,.scale button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.foot{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--bg) 72%,rgba(246,243,237,0));padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+.foot-row{max-width:600px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:13px 24px;border-radius:999px;border:none;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff;margin-left:auto}
+.btn.primary:disabled{opacity:.3;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--muted);padding-left:4px}
+.err{color:var(--warn);font-size:14px;margin-top:14px;min-height:20px}
+.card-note{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:18px;font-size:14.5px;line-height:1.6}
+.card-note strong{display:block;margin-bottom:4px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:15px}
+.ticks li{display:flex;gap:10px}
+.ticks li::before{content:"✓";color:var(--accent);font-weight:700}
+.fade{animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+a{color:var(--accent-ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row"><span class="brand">Talking About Talking</span><span id="meta">Anonymous · ~5 min</span></div>
+  <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+</header>
+<main id="main" aria-live="polite"></main>
+<div class="hp" aria-hidden="true"><label>Leave empty <input id="hp" tabindex="-1" autocomplete="off"></label></div>
+<footer class="foot" id="foot">
+  <div class="foot-row">
+    <button class="btn ghost" id="back" type="button">← Back</button>
+    <button class="btn primary" id="next" type="button">Let's start</button>
+  </div>
+</footer>
+
+<script>
+/* ---------- Settings you can change ---------- */
+const CONFIG = {
+  // Optional: link to a SEPARATE Google Form where students can volunteer for an interview.
+  // Leave "" to hide it. Keeping it separate means contact details never sit next to answers.
+  interviewFormUrl: ""
+};
+
+/* ---------- Questions ---------- */
+const SECTIONS = {A:"Quick basics",B:"Awareness",C:"Your experience",D:"The barriers",E:"Your ideal version",F:"Last word"};
+const NO = "No, this is news to me";
+const USED = "I've used the service";
+const CONSIDERED = "I thought about going but didn't";
+const knows = a => !!a.aware && a.aware !== NO;
+
+const BARRIERS = [
+  "Worried the warden, parents or faculty would find out",
+  "Someone might see them walking in",
+  "Feeling it's \"not serious enough\"",
+  "Not knowing who to contact or how",
+  "Emailing or texting a counsellor feels awkward",
+  "Counsellor hours clash with classes",
+  "Waiting for a reply or a slot",
+  "Not knowing the counsellors",
+  "Language or cultural comfort",
+  "Would rather handle it alone or with friends",
+  "Heard about a bad experience",
+  "Not sure if it's free"
+];
+
+const Q = [
+  {n:1,id:"year",sec:"A",type:"single",q:"Which year are you in?",opts:["UG1","UG2","UG3","UG4+","PG / MS","PhD"]},
+  {n:2,id:"stay",sec:"A",type:"single",q:"Where do you stay?",opts:["Hostel","Day scholar"]},
+  {n:3,id:"gender",sec:"A",type:"single",optional:true,q:"Gender",opts:["Woman","Man","Non-binary","Prefer not to say"]},
+
+  {n:4,id:"aware",sec:"B",type:"single",q:"Before today, did you know IIIT-H has a counselling service?",
+    opts:["Yes, and I know how to reach it","Yes, but I'm not sure how to reach it","I'd heard something vague",NO]},
+  {n:5,id:"name",sec:"B",type:"single",show:knows,q:"What's the counselling service called?",
+    opts:["Counselling & Wellness Cell (CWC)","Campus Well-Being Committee","Those are the same thing","Those are two different groups","No idea"]},
+  {n:6,id:"heard",sec:"B",type:"multi",show:knows,q:"Where did you first hear about it?",
+    opts:["Posters","Website","Orientation","Email","Friend / senior","Faculty / advisor","Warden","WhatsApp / Instagram","Don't remember"],exclusive:["Don't remember"]},
+  {n:7,id:"posters",sec:"B",type:"single",show:knows,q:"The counselling posters by the mirrors and on notice boards — have you noticed them?",
+    opts:["Read one fully","Noticed, but didn't read","Never noticed"]},
+  {n:8,id:"tonight",sec:"B",type:"single",show:knows,q:"You want to book a session tonight. What would you do first?",
+    opts:["Email a counsellor","WhatsApp a counsellor","Just walk in","Message a student volunteer","Check the website","Ask a friend","Ask a warden or faculty member","No idea"]},
+  {n:9,id:"whom",sec:"B",type:"single",show:knows,q:"You've been stressed and sleeping badly for two weeks. Who would you reach out to?",
+    opts:["Psychotherapist & Counsellor","Clinical Psychologist","Psychiatrist","Rehabilitation Psychologist","A student volunteer","No idea what the difference is"]},
+  {n:10,id:"where",sec:"B",type:"single",show:knows,q:"Do you know where the counselling room is?",
+    opts:["Yes, I've been there","Roughly","No"]},
+  {n:11,id:"knew",sec:"B",type:"multi",show:knows,q:"Did you know…",hint:"Select all you already knew",
+    opts:["You can WhatsApp the counsellors directly","Online consultations are available","There are student volunteers you can talk to","There's a well-being website","None of these"],exclusive:["None of these"]},
+
+  {n:12,id:"exp",sec:"C",type:"single",show:knows,q:"Which fits you best?",
+    opts:[USED,CONSIDERED,"I haven't felt the need","Prefer not to say"]},
+  {n:13,id:"reach",sec:"C",type:"single",show:a=>knows(a)&&a.exp===USED,q:"How did you first reach out?",
+    opts:["Email","WhatsApp","Walked in","Through a student volunteer","Referred by faculty or warden"]},
+  {n:14,id:"rate",sec:"C",type:"grid",show:a=>knows(a)&&a.exp===USED,q:"Rate each step of your experience",
+    scale:["1","2","3","4","5","N/A"],ends:["1 = Awful","5 = Smooth"],
+    rows:[{key:"finding",t:"Finding the right person"},{key:"reply",t:"Getting a reply"},{key:"slot",t:"Getting a slot"},
+          {key:"first",t:"The first session"},{key:"confidential",t:"Feeling it stayed confidential"},{key:"followup",t:"Follow-up"}]},
+  {n:15,id:"heldback",sec:"C",type:"multi",max:3,show:a=>knows(a)&&a.exp===CONSIDERED,q:"What held you back?",opts:BARRIERS},
+
+  {n:16,id:"friend",sec:"D",type:"multi",max:3,q:"Imagine a friend is going through a rough patch. What would most likely stop them from seeing a counsellor?",opts:BARRIERS},
+  {n:17,id:"agree",sec:"D",type:"grid",q:"Agree or disagree?",
+    scale:["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"],
+    rows:[{key:"confidential",t:"“What I tell a counsellor here stays between us.”"},
+          {key:"seen",t:"“I'd be okay if a batchmate saw me going to the counselling room.”"},
+          {key:"serious",t:"“Seeing a counsellor means something is seriously wrong.”"},
+          {key:"firstsession",t:"“I know what happens in a first session.”"},
+          {key:"hours",t:"“The counsellors' hours work with my schedule.”"}]},
+  {n:18,id:"leastwant",sec:"D",type:"multi",optional:true,q:"Who would you least want finding out, without your consent, that you'd seen a counsellor?",
+    opts:["Parents","Warden","Faculty / advisor","Batchmates","Nobody — I wouldn't mind"],exclusive:["Nobody — I wouldn't mind"]},
+
+  {n:19,id:"book",sec:"E",type:"single",q:"What's the best way to book a session?",
+    opts:["Anonymous online form","WhatsApp","An app","Email","Walk-in","Through a peer volunteer"]},
+  {n:20,id:"firstmode",sec:"E",type:"single",q:"For a first conversation, you'd prefer…",opts:["In person","Video call","Phone call","Text chat"]},
+  {n:21,id:"easier",sec:"E",type:"multi",max:3,q:"What would make the first step easier?",
+    opts:["One clear \"start here\" contact","Knowing which professional is for what","Knowing what happens in a first session","Choosing my counsellor (gender, language)","Booking without giving my name until the session","A discreet location","Evening or weekend slots","A short 15-minute \"just talk\" chat first","A written confidentiality promise"]},
+  {n:22,id:"wait",sec:"E",type:"single",q:"What's the longest okay wait for a first session?",opts:["Same day","1–2 days","Within a week","Doesn't matter"]},
+  {n:23,id:"notice",sec:"E",type:"multi",q:"Where would you actually notice information about this?",
+    opts:["Washroom mirrors","Mess","Hostel notice board","Intranet","WhatsApp groups","Email","Instagram","Orientation","Moodle"]},
+
+  {n:24,id:"change",sec:"F",type:"text",optional:true,q:"If you could change one thing about counselling at IIIT-H, what would it be?"}
+];
+
+/* ---------- State ---------- */
+const answers = {};
+const history = [];
+let screen = "intro";
+let busy = false;
+let advanceTimer = null;
+
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  kids.flat().forEach(k => e.append(k instanceof Node ? k : document.createTextNode(k)));
+  return e;
+};
+const visible = () => Q.filter(q => !q.show || q.show(answers));
+const byId = id => Q.find(q => q.id === id);
+
+function isAnswered(q) {
+  const v = answers[q.id];
+  if (q.type === "single") return !!v;
+  if (q.type === "multi") return Array.isArray(v) && v.length > 0;
+  if (q.type === "grid") return !!v && q.rows.every(r => v[r.key]);
+  if (q.type === "text") return !!(v && v.trim());
+  return true;
+}
+const isValid = q => q.optional || isAnswered(q);
+
+/* ---------- Rendering ---------- */
+function render() {
+  const main = $("#main");
+  main.innerHTML = "";
+  const wrap = el("div", {class: "fade"});
+  if (screen === "intro") renderIntro(wrap);
+  else if (screen === "done") renderDone(wrap);
+  else renderQuestion(wrap, byId(screen));
+  main.append(wrap);
+  updateChrome();
+}
+
+function renderIntro(w) {
+  w.append(
+    el("div", {class: "sec"}, "IIIT Hyderabad · Service Design study"),
+    el("h1", {}, "Talking about talking"),
+    el("p", {class: "lead"}, "We're redesigning how IIIT-H students find and use counselling. Your answers will shape what changes."),
+    el("ul", {class: "ticks"},
+      el("li", {}, "Fully anonymous: no names, roll numbers or emails collected"),
+      el("li", {}, "About 5 minutes, mostly quick taps"),
+      el("li", {}, "Personal and written questions are optional"))
+  );
+}
+
+function renderDone(w) {
+  w.append(
+    el("h1", {}, "Thank you."),
+    el("p", {class: "lead"}, "Your response is in. It genuinely helps."),
+    el("div", {class: "card-note"},
+      el("strong", {}, "If you or a friend need to talk"),
+      "Clinical Psychologist (Mon–Sat, 9 AM–5 PM): ",
+      el("a", {href: "mailto:clinicalpsychologist@iiit.ac.in"}, "clinicalpsychologist@iiit.ac.in"),
+      " · WhatsApp ", el("a", {href: "https://wa.me/919100104975", target: "_blank", rel: "noopener"}, "9100104975"),
+      el("br"),
+      "Tele-MANAS (free, 24×7): ", el("a", {href: "tel:14416"}, "14416"))
+  );
+  if (CONFIG.interviewFormUrl) {
+    w.append(el("div", {class: "card-note"},
+      el("strong", {}, "Up for a 15-minute anonymous chat?"),
+      "We'd love to hear more. ",
+      el("a", {href: CONFIG.interviewFormUrl, target: "_blank", rel: "noopener"}, "Leave a way to reach you here"),
+      " (a separate form, so it's never linked to your answers)."));
+  }
+}
+
+function renderQuestion(w, q) {
+  w.append(el("div", {class: "sec"}, SECTIONS[q.sec]));
+  w.append(el("h2", {id: "qtitle"}, q.q));
+  let hint = q.hint || "";
+  if (q.type === "multi" && !q.hint) hint = q.max ? `Pick up to ${q.max}` : "Select all that apply";
+  if (q.type === "grid") hint = "Tap one for each";
+  if (q.optional) hint = hint ? `${hint} · Optional` : "Optional";
+  if (hint) w.append(el("p", {class: "hint"}, hint));
+
+  if (q.type === "single") {
+    const box = el("div", {class: "opts", role: "radiogroup", "aria-labelledby": "qtitle"});
+    q.opts.forEach(o => box.append(el("button", {
+      class: "opt", type: "button", role: "radio", "aria-checked": String(answers[q.id] === o),
+      onclick: () => {
+        answers[q.id] = o;
+        render();
+        clearTimeout(advanceTimer);
+        advanceTimer = setTimeout(() => { if (screen === q.id) next(); }, 260);
+      }
+    }, el("span", {class: "mark"}), o)));
+    w.append(box);
+  }
+
+  if (q.type === "multi") {
+    const sel = answers[q.id] || [];
+    const full = q.max && sel.length >= q.max;
+    const box = el("div", {class: "opts", role: "group", "aria-labelledby": "qtitle"});
+    q.opts.forEach(o => {
+      const on = sel.includes(o);
+      box.append(el("button", {
+        class: "opt multi", type: "button", role: "checkbox", "aria-checked": String(on),
+        disabled: !on && full,
+        onclick: () => {
+          let cur = answers[q.id] ? [...answers[q.id]] : [];
+          if (cur.includes(o)) cur = cur.filter(x => x !== o);
+          else {
+            const ex = q.exclusive || [];
+            cur = ex.includes(o) ? [o] : cur.filter(x => !ex.includes(x)).concat(o);
+          }
+          answers[q.id] = cur;
+          render();
+        }
+      }, el("span", {class: "mark"}), o));
+    });
+    w.append(box);
+  }
+
+  if (q.type === "grid") {
+    const v = answers[q.id] || {};
+    q.rows.forEach(r => {
+      const scale = el("div", {class: "scale", role: "radiogroup", "aria-label": r.t, style: `grid-template-columns:repeat(${q.scale.length},1fr)`});
+      q.scale.forEach(s => scale.append(el("button", {
+        type: "button", role: "radio", "aria-checked": String(v[r.key] === s),
+        onclick: () => { answers[q.id] = {...(answers[q.id] || {}), [r.key]: s}; render(); }
+      }, s)));
+      const item = el("div", {class: "grid-item" + (v[r.key] ? " done" : "")}, el("p", {}, r.t), scale);
+      if (q.ends) item.append(el("div", {class: "ends"}, el("span", {}, q.ends[0]), el("span", {}, q.ends[1])));
+      w.append(item);
+    });
+  }
+
+  if (q.type === "text") {
+    const ta = el("textarea", {maxlength: "1000", placeholder: "Type here, or skip", "aria-labelledby": "qtitle",
+      oninput: e => { answers[q.id] = e.target.value; updateChrome(); }});
+    ta.value = answers[q.id] || "";
+    w.append(ta);
+  }
+
+  w.append(el("div", {class: "err", id: "err"}));
+}
+
+function updateChrome() {
+  const nextBtn = $("#next"), backBtn = $("#back");
+  // Until Q4 is answered, count the longer path so the total doesn't jump up later.
+  const vis = answers.aware ? visible()
+    : Q.filter(q => !q.show || q.show({...answers, aware: "assumed", exp: "Prefer not to say"}));
+  backBtn.style.visibility = (screen === "intro" || screen === "done" || !history.length) ? "hidden" : "visible";
+  $("#foot").style.display = screen === "done" ? "none" : "";
+  if (screen === "intro") { nextBtn.textContent = "Let's start"; nextBtn.disabled = false; $("#bar").style.width = "0%"; return; }
+  if (screen === "done") { $("#bar").style.width = "100%"; $("#meta").textContent = "Submitted"; return; }
+  const q = byId(screen);
+  const i = vis.findIndex(x => x.id === screen);
+  const last = i === vis.length - 1;
+  $("#bar").style.width = `${Math.round((i / vis.length) * 100)}%`;
+  $("#meta").textContent = `${i + 1} of ${vis.length}`;
+  if (busy) { nextBtn.textContent = "Sending…"; nextBtn.disabled = true; return; }
+  nextBtn.textContent = last ? "Submit" : (q.optional && !isAnswered(q) ? "Skip" : "Next");
+  nextBtn.disabled = !isValid(q);
+}
+
+/* ---------- Navigation ---------- */
+function go(id) { history.push(screen); screen = id; render(); window.scrollTo({top: 0}); }
+function back() { clearTimeout(advanceTimer); if (history.length) { screen = history.pop(); render(); window.scrollTo({top: 0}); } }
+function next() {
+  clearTimeout(advanceTimer);
+  if (busy) return;
+  const vis = visible();
+  if (screen === "intro") return go(vis[0].id);
+  const i = vis.findIndex(x => x.id === screen);
+  if (!isValid(vis[i])) return;
+  if (i === vis.length - 1) return submit();
+  go(vis[i + 1].id);
+}
+
+/* ---------- Submit ---------- */
+function collect() {
+  const shown = new Set(visible().map(q => q.id));
+  const out = {};
+  Q.forEach(q => {
+    const base = `q${String(q.n).padStart(2, "0")}_${q.id}`;
+    const v = shown.has(q.id) ? answers[q.id] : undefined;
+    if (q.type === "grid") q.rows.forEach(r => { out[`${base}_${r.key}`] = (v && v[r.key]) || ""; });
+    else out[base] = Array.isArray(v) ? v.join("; ") : ((v || "").trim());
+  });
+  return out;
+}
+
+async function submit() {
+  busy = true; updateChrome();
+  try {
+    const r = await fetch("/api/submit", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({answers: collect(), website: $("#hp").value})
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error("bad response");
+    busy = false; history.length = 0; screen = "done"; render(); window.scrollTo({top: 0});
+  } catch (e) {
+    busy = false; updateChrome();
+    const err = $("#err");
+    if (err) err.textContent = "Couldn't send your response. Check your connection and tap Submit again.";
+  }
+}
+
+$("#next").addEventListener("click", next);
+$("#back").addEventListener("click", back);
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && !$("#next").disabled && screen !== "done") { e.preventDefault(); next(); }
+});
+render();
+</script>
+</body>
+</html>
