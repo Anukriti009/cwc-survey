@@ -7,3 +7,5 @@ Anonymous survey form for the Service Design project. Hosted on Vercel, response
 - `apps-script.gs`: code to paste into the Google Sheet's Apps Script editor
 
 Environment variable needed in Vercel: `SHEET_WEBHOOK_URL` = your Apps Script web app URL (ends in `/exec`).
+
+Sheet connection updated.
